@@ -1,0 +1,66 @@
+{
+ "_leia": "Fechamentos mensais congelados do Data Health Score. Um mês fechado não é recalculado nem alterado. Meses deste arquivo têm prioridade sobre os fechamentos automáticos gravados no Netlify Blobs (fechamentos/AAAA-MM).",
+ "meses": [
+  {
+   "mes": "2026-11",
+   "label": "Novembro/2026",
+   "dhs": {
+    "total": {
+     "final": 82.51654249702072,
+     "media": 82.51654249702072,
+     "pior": 71.06795429918351,
+     "pior_dimensao": "Completude",
+     "status": "Bom"
+    },
+    "uso": {
+     "final": 85.67966105917915,
+     "media": 85.67966105917915,
+     "pior": 72.09758545191181,
+     "pior_dimensao": "Acurácia",
+     "status": "Saudável"
+    }
+   },
+   "dimensoes": [
+    {
+     "dimensao": "acuracia",
+     "nome": "Acurácia",
+     "total": 71.68798174618411,
+     "uso": 72.09758545191181
+    },
+    {
+     "dimensao": "consistencia",
+     "nome": "Consistência entre objetos",
+     "total": 90.23229585924607,
+     "uso": 92.39778877294368
+    },
+    {
+     "dimensao": "completude",
+     "nome": "Completude",
+     "total": 71.06795429918351,
+     "uso": 81.63052686762558
+    },
+    {
+     "dimensao": "unicidade",
+     "nome": "Duplicidade",
+     "total": 91.29481295340491,
+     "uso": 89.43982612584855
+    },
+    {
+     "dimensao": "integridade",
+     "nome": "Integridade",
+     "total": 93.836896254052,
+     "uso": 99.74424228611753
+    }
+   ],
+   "meta": null,
+   "medicao": {
+    "data": "2026-11-30",
+    "gerado_em": "2026-11-30T19:05:00.771Z",
+    "versao": "2.0"
+   },
+   "fechado_em": "2026-12-10T18:40:00Z",
+   "origem": "retroativo",
+   "observacao": "Registro retroativo: última medição de novembro (30/11/2026 16:05, Brasília), lida do histórico diário do painel (history/2026-11-30). DHS base inteira 82,5% (82,52)."
+  }
+ ]
+}

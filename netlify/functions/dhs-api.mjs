@@ -1,4 +1,5 @@
 import { store, lerTab } from './lib/run.mjs';
+import { listarFechamentos } from './lib/fechamento.mjs';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
@@ -18,6 +19,7 @@ export default async (req) => {
     for (const b of blobs.sort((a, c) => a.key.localeCompare(c.key))) itens.push(await st.get(b.key, { type: 'json' }));
     return json(itens.filter(Boolean));
   }
+  if (rota === 'fechamentos') return json(await listarFechamentos(st));
   if (rota === 'lista') {
     const idp = url.searchParams.get('idp') || '';
     if (!/^[A-Z]{3}-\d{2}(\.\d)?$/.test(idp)) return json({ erro: 'IDP inválido' }, 400);
@@ -52,4 +54,4 @@ export default async (req) => {
   return json({ erro: 'Rota não encontrada' }, 404);
 };
 
-export const config = { path: ['/api/data', '/api/status', '/api/history', '/api/lista', '/api/run'] };
+export const config = { path: ['/api/data', '/api/status', '/api/history', '/api/fechamentos', '/api/lista', '/api/run'] };
