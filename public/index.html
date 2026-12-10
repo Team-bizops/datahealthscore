@@ -121,6 +121,12 @@ body{margin:0;background:#f6f8fc}
 .dhs table.dtable td.como{color:var(--text-muted);font-size:.8rem;min-width:15rem}
 .dhs table.dtable td.code{font-weight:800;white-space:nowrap}
 .dhs table.dtable tr:hover td{background:var(--accent-soft)}
+.dhs .mes-aberto td{font-style:italic}
+.dhs .mes-aberto td.num{color:var(--text-muted)}
+.dhs table.dtable td.delta.up{color:var(--mint-ink)} .dhs table.dtable td.delta.down{color:var(--danger-ink)}
+.dhs .mes-st{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dhs .mes-st.fechado{background:var(--slate-soft);color:var(--text-muted)}
+.dhs .mes-st.aberto{background:var(--accent-soft);color:var(--accent)}
 .dhs .actions{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
 .dhs .actions h4{font-size:.86rem;margin-bottom:8px}
 .dhs .actions ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
@@ -307,16 +313,26 @@ html, body{background:#0a0a0b}
       </div>
     </section>
 
+    <section class="section" id="mensal">
+      <div class="card">
+        <div class="card-head"><h3>Evolução mensal — meses fechados</h3><span class="grow"><span class="info-ic" tabindex="0" data-info="fechamentos">i</span></span></div>
+        <p class="card-sub">Resultado congelado no fechamento de cada mês (última medição do mês) e o mês corrente em aberto, que ainda muda a cada medição.</p>
+        <div class="chart" id="mensal-chart" style="min-height:220px"></div>
+        <div class="clegend" id="mensal-leg"></div>
+        <div class="tw" style="margin-top:14px"><table class="dtable" id="mensal-tab"></table></div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="two-col">
         <div class="card" style="margin:0">
-          <div class="card-head"><h3>Evolução — Data Health Score</h3><span class="grow"><span class="info-ic" tabindex="0" data-info="historico">i</span></span></div>
+          <div class="card-head"><h3>Evolução diária — Data Health Score</h3><span class="grow"><span class="info-ic" tabindex="0" data-info="historico">i</span></span></div>
           <p class="card-sub">Uma medição por dia, base inteira e em uso.</p>
           <div class="chart" id="hist1" style="min-height:240px"></div>
           <div class="clegend" id="hist1-leg"></div>
         </div>
         <div class="card" style="margin:0">
-          <div class="card-head"><h3>Evolução por dimensão</h3><span class="grow"><span class="info-ic" tabindex="0" data-info="historico">i</span></span></div>
+          <div class="card-head"><h3>Evolução diária por dimensão</h3><span class="grow"><span class="info-ic" tabindex="0" data-info="historico">i</span></span></div>
           <p class="card-sub">Base inteira.</p>
           <div class="chart" id="hist2" style="min-height:240px"></div>
           <div class="clegend" id="hist2-leg"></div>
@@ -370,7 +386,8 @@ window.DHS_INFO = {
   radar: {t:'Score por dimensão', p:[['Como ler','Cada eixo é a nota de uma dimensão de 0 a 100. A área preenchida é a base inteira; a linha tracejada roxa são os registros em uso.']]},
   impacto: {t:'Peso e impacto', p:[['Peso','Quanto a dimensão vale no DHS.'],['Impacto','Pontos que a dimensão tira do DHS: peso × (100 − nota). Mostra onde corrigir rende mais.']]},
   origens: {t:'Top 3 origens ofensoras', p:[['O que é','As 3 origens de criação do registro (Record source do HubSpot) que concentram mais erros de empresas e contatos em cada dimensão, na base inteira.']]},
-  historico: {t:'Evolução mensal', p:[['O que é','Cada ponto é uma medição diária do Data Health Score, lida direto do HubSpot. O histórico começa na primeira medição deste painel.']]},
+  historico: {t:'Evolução diária', p:[['O que é','Cada ponto é uma medição diária do Data Health Score, lida direto do HubSpot. O histórico começa na primeira medição deste painel.']]},
+  fechamentos: {t:'Fechamento mensal', p:[['O que é','No dia 1º, às 00:05 (Brasília), o resultado final do mês anterior (última medição feita no mês) é gravado e congelado: não muda mais, mesmo que as regras ou a base mudem depois.'],['Mês em aberto','O mês corrente aparece em itálico e acompanha a medição mais recente até ser fechado no dia 1º do mês seguinte.'],['Variação','Diferença em pontos para o mês anterior.'],['Início','O histórico mensal começa em novembro/2026 (82,5%).']]},
   saudaveis: {t:'Registros 100% saudáveis', p:[['O que é','% de empresas e de contatos que não falham em nenhuma regra que entra na nota.'],['Como ler','É a leitura mais dura: um único erro tira o registro da conta.']]},
   uso: {t:'Registros em uso', p:[['Empresa em uso','Tem negócio, é cliente ou tem lead aberto.'],['Contato em uso','Tem negócio, está associado a um lead ou já foi MQL.'],['Para que serve','A nota é da base inteira. A tag roxa mostra quanto do problema está nos registros que o time usa hoje.']]},
   registros: {t:'Avaliados, corretos e com erro', p:[['Avaliados','Registros em que a regra se aplica. Ex.: porte × funcionários só avalia empresas com os dois campos preenchidos.'],['Corretos','Avaliados que passam na regra.'],['Com erro','Avaliados que falham na regra.'],['Status','Oficial entra na nota. Em validação entra na nota, mas a regra ainda será conferida com amostra. Detalhe, Monitoramento e Pendente ficam fora da nota.'],['Lista','Clique na linha para ver os registros, abrir no HubSpot ou baixar o CSV.']]},
@@ -416,7 +433,7 @@ window.DHS_DIMS = [
   const COR = {acuracia: '#ec4899', consistencia: '#10b981', completude: '#f59e0b', unicidade: '#8b5cf6', integridade: '#3b82f6'};
   const VIVA = '#a855f7';
   const root = document.querySelector('.dhs');
-  let DATA = null, HIST = [];
+  let DATA = null, HIST = [], FECH = null;
   const api = async (p, opt) => { const r = await fetch(p, opt); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {} return {ok: r.ok, status: r.status, j}; };
 
   // ---------- tooltips ----------
@@ -546,6 +563,57 @@ window.DHS_DIMS = [
     svg.selectAll(null).data(rows).join('rect').attr('x', r => x(r.data) - bw / 2).attr('y', m.t).attr('width', bw).attr('height', H - m.t - m.b).attr('fill', 'transparent')
       .on('mousemove', (ev, r) => showTip(box, tip, ev, [[lbl(r.data), null]].concat(series.map(sr => [sr.n, nf1(r[sr.k]), sr.c])))).on('mouseleave', () => { tip.style.display = 'none'; });
     if (lg) series.forEach(sr => { const s = document.createElement('span'); const d = document.createElement('span'); d.className = 'dot'; d.style.background = sr.c; s.appendChild(d); s.appendChild(document.createTextNode(sr.n)); lg.appendChild(s); });
+  };
+
+  // ---------- evolução mensal (meses fechados + mês em aberto) ----------
+  const drawMensal = () => {
+    const box = document.getElementById('mensal-chart'), tab = document.getElementById('mensal-tab'), lg = document.getElementById('mensal-leg');
+    box.querySelectorAll('svg,.fail').forEach(n => n.remove()); tab.innerHTML = ''; lg.innerHTML = '';
+    const meses = FECH ? FECH.meses.concat(FECH.aberto ? [FECH.aberto] : []) : [];
+    if (!meses.length) { fail(box, 'Nenhum mês fechado ainda.'); return; }
+    const v = (m, esc) => m.dhs && m.dhs[esc] ? m.dhs[esc].final : null;
+    const dim = (m, id) => { const d = (m.dimensoes || []).find(x => x.dimensao === id); return d ? d.total : null; };
+    const lbl = (m) => m.label.replace(/^(\w{3})\w*\/(\d{4})$/, (_, a, y) => a + '/' + y.slice(2));
+    // gráfico: barras base inteira e em uso
+    const W = Math.max(280, box.clientWidth), H = 220, mg = {t: 18, r: 14, b: 26, l: 34};
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const larg = Math.min(W - mg.l - mg.r, meses.length * 180), x0 = mg.l + (W - mg.l - mg.r - larg) / 2;
+    const x = d3.scaleBand(meses.map(m => m.mes), [x0, x0 + larg]).padding(0.3), y = d3.scaleLinear([0, 100], [H - mg.b, mg.t]);
+    const xs = d3.scaleBand(['total', 'uso'], [0, x.bandwidth()]).padding(0.12);
+    [0, 25, 50, 75, 100].forEach(t => { svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--border)').attr('stroke-dasharray', t ? '3 3' : null);
+      svg.append('text').attr('x', mg.l - 6).attr('y', y(t)).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '.66rem').attr('fill', 'var(--text-soft)').text(t); });
+    const ser = [{k: 'total', n: 'Base inteira', c: 'var(--accent)'}, {k: 'uso', n: 'Em uso', c: VIVA}];
+    meses.forEach(m => {
+      const ab = m.status === 'aberto';
+      ser.forEach(sr => { const val = v(m, sr.k); if (val == null) return;
+        svg.append('rect').attr('x', x(m.mes) + xs(sr.k)).attr('y', y(val)).attr('width', xs.bandwidth()).attr('height', y(0) - y(val)).attr('rx', 3)
+          .attr('fill', sr.c).attr('fill-opacity', ab ? 0.35 : 1).attr('stroke', sr.c).attr('stroke-dasharray', ab ? '4 3' : null);
+        svg.append('text').attr('x', x(m.mes) + xs(sr.k) + xs.bandwidth() / 2).attr('y', y(val) - 4).attr('text-anchor', 'middle').style('font-size', '.68rem').style('font-weight', 700).attr('fill', 'var(--text)').text(nf1(val)); });
+      svg.append('text').attr('x', x(m.mes) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').style('font-size', '.7rem').attr('fill', 'var(--text-soft)').text(lbl(m) + (ab ? ' (aberto)' : ''));
+    });
+    ser.forEach(sr => { const sp = document.createElement('span'); const d = document.createElement('span'); d.className = 'dot'; d.style.background = sr.c; sp.appendChild(d); sp.appendChild(document.createTextNode(sr.n)); lg.appendChild(sp); });
+    const sp = document.createElement('span'); sp.textContent = 'Barra clara tracejada = mês em aberto'; lg.appendChild(sp);
+    // tabela
+    const th = ['Mês', 'Situação', 'DHS', 'Em uso', 'Variação'].concat(window.DHS_DIMS.map(d => d.nome));
+    const thead = document.createElement('thead'), trh = document.createElement('tr');
+    th.forEach((t, i) => { const e = document.createElement('th'); e.textContent = t; if (i >= 2) e.className = 'num'; trh.appendChild(e); });
+    thead.appendChild(trh); tab.appendChild(thead);
+    const tb = document.createElement('tbody');
+    meses.forEach((m, i) => {
+      const ab = m.status === 'aberto', tr = document.createElement('tr'); if (ab) tr.className = 'mes-aberto';
+      const td = (txt, cls) => { const e = document.createElement('td'); if (cls) e.className = cls; if (txt instanceof Node) e.appendChild(txt); else e.textContent = txt; tr.appendChild(e); return e; };
+      td(m.label, 'code');
+      const st = document.createElement('span'); st.className = 'mes-st ' + (ab ? 'aberto' : 'fechado');
+      st.textContent = ab ? 'Em aberto' : 'Fechado'; st.title = ab ? `Última medição: ${new Date(m.medicao.gerado_em).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'})}` : `Medição de ${new Date(m.medicao.gerado_em).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'})}${m.observacao ? ' · ' + m.observacao : ''}`;
+      td(st);
+      td(nf1(v(m, 'total')), 'num'); td(nf1(v(m, 'uso')), 'num viva');
+      const ant = i > 0 ? v(meses[i - 1], 'total') : null, cur = v(m, 'total');
+      if (ant == null || cur == null) td('—', 'num');
+      else { const dd = cur - ant; td((dd >= 0 ? '+' : '−') + nf1(Math.abs(dd)) + ' pts', 'num delta ' + (dd >= 0 ? 'up' : 'down')); }
+      window.DHS_DIMS.forEach(d => td(nf1(dim(m, d.id)), 'num'));
+      tb.appendChild(tr);
+    });
+    tab.appendChild(tb);
   };
 
   const drawOrigens = () => {
@@ -703,10 +771,12 @@ window.DHS_DIMS = [
     drawLines('hist1', H1, [{k: 'total', n: 'Base inteira', c: 'var(--accent)'}, {k: 'uso', n: 'Em uso', c: VIVA}], 'hist1-leg');
     const H2 = HIST.map(h => Object.assign({data: h.data}, Object.fromEntries(h.dimensoes.map(d => [d.dimensao, d.total]))));
     drawLines('hist2', H2, window.DHS_DIMS.map(d => ({k: d.id, n: d.nome, c: COR[d.id]})), 'hist2-leg');
+    drawMensal();
   };
   const carregarTudo = async () => {
-    const [d, h] = await Promise.all([api('/api/data'), api('/api/history')]);
+    const [d, h, f] = await Promise.all([api('/api/data'), api('/api/history'), api('/api/fechamentos')]);
     HIST = h.ok ? h.j : [];
+    FECH = f.ok ? f.j : null;
     if (!d.ok) { aviso('Ainda não há medição. Clique em "Atualizar agora" para ler o HubSpot pela primeira vez (leva alguns minutos).'); return; }
     DATA = d.j; render();
     const idade = (Date.now() - new Date(DATA.gerado_em).getTime()) / 36e5;

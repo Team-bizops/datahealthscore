@@ -3,6 +3,7 @@ import { hubspot } from './hubspot.mjs';
 import { computeAll } from './rules.mjs';
 import { computeMapa } from './mapa.mjs';
 import { PROPS } from './config.mjs';
+import { fecharMeses } from './fechamento.mjs';
 
 export const store = () => getStore({ name: 'dhs', consistency: 'strong' });
 
@@ -27,6 +28,8 @@ export async function runMedicao() {
     const hs = hubspot(token);
     // lê as decisões da revisão antes da leitura do HubSpot: o acesso ao Blobs expira poucos minutos depois do início
     const revisoes = (await st.get('revisoes', { type: 'json' })) || { decisoes: {} };
+    // garante o fechamento do mês anterior antes de a nova medição substituir a mais recente (a rotina das 00:05 já faz isso)
+    try { await fecharMeses(st, inicio); } catch (e) { console.log('fechamento mensal não conferido', e && e.message); }
     const types = { companies: 'companies', contacts: 'contacts', leads: 'leads', deals: 'deals' };
     const P = {}, faltando = [];
     for (const [k, type] of Object.entries(types)) { const r = await hs.resolveProps(type, PROPS[k]); P[k] = r.map; faltando.push(...r.missing); }
